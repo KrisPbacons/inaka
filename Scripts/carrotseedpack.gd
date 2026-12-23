@@ -15,13 +15,15 @@ func _physics_process(delta: float) -> void:
 
 
 func pickup_object(delta: float) -> void:
-	global.selected = false
+	#global.selected = false
 	if is_in_range && Input.is_action_pressed("chat") && !global.selected:
 		select()
-		global.plantselected = 2
+		global.plantselected = 1
 		global_position  = lerp(global_position,global.player.global_position, 25 * delta)
 	elif Input.is_action_just_released("chat"):
-		global.plantselected = null
+		deselect()
+		#global.plantselected = null
+		
 	
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	is_in_range = true
